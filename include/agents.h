@@ -13,6 +13,7 @@ struct Agents {
         Initializes Agent States randomly based on a seed
          */
         void initAgentStates(int numAgents);
+        void randAgentStates2D(int numAgents, int screenWidth, int screenHeight);
     private:
         vector<int> agentPositions;
         double distrCurve(int x);

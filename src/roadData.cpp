@@ -1,30 +1,46 @@
 #include "..\include\roadData.h"
 
-RoadData::RoadData(double roadLength, int roadStart=0, int roadEnd=0)
+RoadData::RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHeight)
 {
-    this->roadLength = roadLength;
-    this->roadStart = roadStart;
-    this->roadEnd = roadEnd;
+    this->numTileRow = numTileRow;
+    this->numTileCol = numTileCol;
+    this->width = screenWidth;
+    this->height = screenHeight;
 }
 
-void RoadData::fillDensitySamples(vector<int> agentsPos, int numAgents)
+void RoadData::fillDensitySamples(const vector<int>& agentsPos, int numAgents)
 {
     // calculate size of density sample vector (number of samples)
-    int numberOfDensitySamples = static_cast<int>(roadLength / deltaX);
-    densitySamples.reserve(numberOfDensitySamples);
-    
-    // loop slides the window in discrete steps based on the road length and window size
-    for (int window = 0; window < numberOfDensitySamples; window++) {
-        int vehicleCountInWindow = 0;
-        for (int i = 0; i < numAgents; i++) {
-            // agent's position must be within the window to be counted
-            // i * 2 because agentsPos stores [agent1X, agent1Y, agent2X, agent2Y, ...]
-            if (agentsPos[i*2] >= roadStart + window * deltaX && agentsPos[i*2] < roadStart + (window + 1) * deltaX) {
-                vehicleCountInWindow++;
-            }
+    int numberOfDensitySamples = static_cast<int>(numTileCol * numTileRow);
+    // clears the density data
+    densitySamples.assign(numberOfDensitySamples, 0.0);
+
+    int cellWidth = (width / numTileCol);
+    int cellHeight = (height / numTileRow);
+    // loops over each agent
+    for (int agent = 0; agent < numAgents; agent++) {
+        // find the cell which the agent is currently in
+        int cellCol = agentsPos[agent*2] / (cellWidth);
+        int cellRow = agentsPos[agent*2+1] / (cellHeight);
+        int cell = cellRow * numTileCol + cellCol;
+
+        // temporarily store the vehicle/pedestrian count in that cell rather than the density
+        densitySamples[cell]++;
+    }
+
+    double area = static_cast<double>(cellWidth * cellHeight);
+
+    // convert all the values to density
+    for (int i = 0; i < densitySamples.size(); i++) {
+        densitySamples[i] = static_cast<double>(densitySamples[i]) / area;
+    }
+}
+
+void RoadData::prettyPrint() {
+    for (int row = 0; row < numTileRow; row++) {
+        for (int col = 0; col < numTileCol; col++) {
+            cout << "[" << densitySamples[row * numTileCol + col] << "]";
         }
-        
-        double windowDensity = static_cast<double>(vehicleCountInWindow / deltaX); // deltaX represents the window size
-        densitySamples.push_back(windowDensity);    // captures and saves the window density
+        cout << endl;
     }
 }

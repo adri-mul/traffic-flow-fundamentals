@@ -24,6 +24,21 @@ void Agents::initAgentStates(int numAgents) {
 
 }
 
+void Agents::randAgentStates2D(int numAgents, int screenWidth, int screenHeight) {
+    this->numAgents = numAgents;
+    srand(time(0));
+    // randomly place each agent in x and y plane
+    agentPositions.resize(numAgents * 2);
+    for (int i = 0; i < numAgents; i+=1) {
+
+        int x_rand = rand() % screenWidth;
+        int y_rand = rand() % screenHeight;
+        // Places the agent on the road if the random number is below a threshold, otherwise places it at -1 (won't be counted by window)
+        agentPositions[i*2] = x_rand;
+        agentPositions[i*2+1] = y_rand;
+    }
+}
+
 // Self-made distriubtion curve
 double Agents::distrCurve(int x)
 {

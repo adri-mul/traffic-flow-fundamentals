@@ -40,8 +40,6 @@ struct RoadSegment {
     Intersection* toNode;
     short numLanes = 1;
     bool isOneWay = false;
-    RoadData data;
-    
 };
 
 // Class to represent a road network through a graph

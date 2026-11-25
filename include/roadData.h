@@ -8,21 +8,23 @@
 using namespace std;
 
 /*
-Collects data from a RoadSegment every delta t time (delta t defined in main.cpp)
+Stores a grid of tiles which it collects data from every delta t time (delta t defined in main.cpp)
 * Requests agents position data
-* Gets road length from RoadSegment on initialization (doesn't change)
+* length is fixed by num_tile_row and num_tile_col (defined in main.cpp)
+* densitySamples are the densities measured in each cell
 */
 
 struct RoadData {
-    double roadLength; // placeholder, will collect from RoadSegment eventually
-    int roadStart;
-    int roadEnd;
-    double deltaX = 10; // sliding window, defaults to 10px
+    int numTileRow;
+    int numTileCol;
+    int width;
+    int height;
     vector<double> densitySamples;
     // constructor
-    RoadData(double roadLength, int roadStart, int roadEnd);
+    RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHeight);
     // Functions
-    void fillDensitySamples(vector<int> agentsPos, int numAgents);
+    void fillDensitySamples(const vector<int>& agentsPos, int numAgents);
+    void prettyPrint();
 
     // Attempt to save a data vector in a csv format, and return true if successful
     template<typename T>
