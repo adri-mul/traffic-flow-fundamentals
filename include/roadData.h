@@ -5,6 +5,8 @@
 #include <string>
 #include <fstream>
 
+#include "roadSegment.h"
+
 using namespace std;
 
 /*
@@ -20,11 +22,14 @@ struct RoadData {
     int width;
     int height;
     vector<double> densitySamples;
+    vector<int> directionArray; // at each grid index, stores the index of the next grid where vehicles should move to.
     // constructor
     RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHeight);
     // Functions
     void fillDensitySamples(const vector<int>& agentsPos, int numAgents);
     void prettyPrint();
+    void initDirectionArray(RoadSegment& rs);
+    int findCellFromPoint(double x, double y, double cellHeight, double cellWidth);
 
     // Attempt to save a data vector in a csv format, and return true if successful
     template<typename T>

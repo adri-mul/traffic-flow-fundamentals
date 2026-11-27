@@ -1,11 +1,9 @@
 #pragma once
 
 #include <vector>
-#include <iostream>
 #include <memory>
-#include <string>
-#include <cmath>
 
+#include "roadSegment.h"
 #include "roadData.h"
 
 using namespace std;
@@ -18,29 +16,6 @@ Flag codes: 0xXXXX
 0x00X0
     * 0-9 = number of intersections
 */
-
-struct RoadSegment;
-
-struct Intersection {
-    Intersection(double x, double y);
-    Intersection(int id, const string& name, double x, double y);
-    int id;
-    string name;
-    vector<RoadSegment*> connections;
-    double x;
-    double y;
-    short flag;
-    double densityAtIntersection();
-    private:
-        double singleLaneEddieDensity();
-};
-
-struct RoadSegment {
-    Intersection* fromNode;
-    Intersection* toNode;
-    short numLanes = 1;
-    bool isOneWay = false;
-};
 
 // Class to represent a road network through a graph
 class RoadNetwork {

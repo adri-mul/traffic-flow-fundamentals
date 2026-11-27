@@ -11,23 +11,19 @@ RoadData::RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHe
 void RoadData::fillDensitySamples(const vector<int>& agentsPos, int numAgents)
 {
     // calculate size of density sample vector (number of samples)
-    int numberOfDensitySamples = static_cast<int>(numTileCol * numTileRow);
+    int numberOfDensitySamples = numTileCol * numTileRow;
     // clears the density data
     densitySamples.assign(numberOfDensitySamples, 0.0);
-
-    int cellWidth = (width / numTileCol);
-    int cellHeight = (height / numTileRow);
+    double cellWidth = (width / numTileCol);
+    double cellHeight = (height / numTileRow);
     // loops over each agent
     for (int agent = 0; agent < numAgents; agent++) {
         // find the cell which the agent is currently in
-        int cellCol = agentsPos[agent*2] / (cellWidth);
-        int cellRow = agentsPos[agent*2+1] / (cellHeight);
-        int cell = cellRow * numTileCol + cellCol;
-
+        int cell = findCellFromPoint(agentsPos[agent*2], agentsPos[agent*2+1], cellHeight, cellWidth);
+        
         // temporarily store the vehicle/pedestrian count in that cell rather than the density
         densitySamples[cell]++;
     }
-
     double area = static_cast<double>(cellWidth * cellHeight);
 
     // convert all the values to density
@@ -43,4 +39,22 @@ void RoadData::prettyPrint() {
         }
         cout << endl;
     }
+}
+
+// sets up the directionArray for a single road segment.
+void RoadData::initDirectionArray(RoadSegment& rs) {
+    double cellWidth = (width / numTileCol);
+    double cellHeight = (height / numTileRow);
+    Intersection* fromNode = rs.fromNode;
+    Intersection* toNode = rs.toNode;
+    int gridIndexFromNode = findCellFromPoint(fromNode->x, fromNode->y, cellHeight, cellWidth);
+    int gridIndexToNode = findCellFromPoint(toNode->x, toNode->y, cellHeight, cellWidth);
+}
+
+// finds the grid cell number for any point (x, y) within the screen.
+int RoadData::findCellFromPoint(double x, double y, double cellHeight, double cellWidth) {
+    
+    int cellRow = y / cellHeight;
+    int cellCol = x / cellWidth;
+    return cellRow * numTileCol + cellCol;
 }

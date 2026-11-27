@@ -139,17 +139,21 @@ int main() {
 	// cout << g_shield.max_flow << endl;
 	// LWR<Greenshield>* lwr_model = new LWR(g_shield);
 	// synthesizeNetworkFromFile("../data/sample_network_highway.json", g);
+	cout << "Created roadGrid" << endl;
 
 	Agents cars;
 	cars.randAgentStates2D(NUM_AGENTS, SCREEN_WIDTH, SCREEN_HEIGHT);
 	vector<int> agentPos = cars.broadcastAgentPositions();
-
+	cout << "Created cars" << endl;
 	// sample the densities at time t=0
 
 	RoadData* roadData = new RoadData(GRID_NUM_ROW, GRID_NUM_COL, SCREEN_WIDTH, SCREEN_HEIGHT);
+	cout << "Created roadData" << endl;
 	// RoadSegment* road = g.getVertices()[0]->connections[0];
 	roadData->fillDensitySamples(agentPos, agentPos.size()/2);
+	cout << "Filled density samples" << endl;
 	colorRoadGridByDensity(roadGrid, roadData->densitySamples, 2.0);
+	cout << "Colored densities" << endl;
 	// cout << endl;
 	// cout << endl;
 	// // loop through density samples and print to console

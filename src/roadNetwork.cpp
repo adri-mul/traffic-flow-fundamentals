@@ -1,5 +1,6 @@
 #include "../include/roadNetwork.h"
 #include <utility>
+#include <cmath>
 
 void RoadNetwork::addVertex(Intersection* n) {
     verts.push_back(n);
@@ -59,12 +60,3 @@ Intersection::Intersection(double x, double y) {
 Intersection::Intersection(int id, const string& name, double x, double y)
     : id(id), name(name), x(x), y(y), flag(0) {}
 
-double Intersection::densityAtIntersection()
-{
-    return 0.0;
-}
-
-double Intersection::singleLaneEddieDensity()
-{
-    return 0.0;
-}
