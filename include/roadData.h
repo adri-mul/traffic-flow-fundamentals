@@ -4,7 +4,9 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <cmath>
 
+#include "roadNetwork.h"
 #include "roadSegment.h"
 
 using namespace std;
@@ -15,16 +17,25 @@ Stores a grid of tiles which it collects data from every delta t time (delta t d
 * length is fixed by num_tile_row and num_tile_col (defined in main.cpp)
 * densitySamples are the densities measured in each cell
 */
+struct Cell {
+    vector<double> densities;
+    vector<double> cellFlow;
+    vector<double> downstreamFlow;
+    vector<double> upstreamFlow;
+    vector<Cell*> nextCells;
+};
 
 struct RoadData {
     int numTileRow;
     int numTileCol;
     int width;
     int height;
+    vector<Cell*> cells;
     vector<double> densitySamples;
     vector<int> directionArray; // at each grid index, stores the index of the next grid where vehicles should move to.
     // constructor
     RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHeight);
+    RoadData(double gridSize, RoadNetwork& network);
     // Functions
     void fillDensitySamples(const vector<int>& agentsPos, int numAgents);
     void prettyPrint();

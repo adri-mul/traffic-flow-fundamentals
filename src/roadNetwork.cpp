@@ -1,5 +1,5 @@
 #include "../include/roadNetwork.h"
-#include <utility>
+#include <iostream>
 #include <cmath>
 
 void RoadNetwork::addVertex(Intersection* n) {
@@ -28,9 +28,9 @@ double getLength(Intersection* fromNode, Intersection* toNode) {
 
 // Function created with the help of AI
 void RoadNetwork::addRoadSegment(Intersection* fromNode, Intersection* toNode, bool isOneWay) {
-    auto segment = make_unique<RoadSegment>(RoadSegment{fromNode, toNode, 1 /* number of lanes */, isOneWay});
-    roadSegments.push_back(std::move(segment));
-    fromNode->connections.push_back(roadSegments.back().get());
+    RoadSegment segment = RoadSegment{fromNode, toNode, 1 /* number of lanes */, isOneWay};
+    roadSegments.push_back(segment);
+    fromNode->connections.push_back(&roadSegments.back());
 }
 
 // text-based graph display

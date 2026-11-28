@@ -1,10 +1,8 @@
 #pragma once
 
 #include <vector>
-#include <memory>
 
 #include "roadSegment.h"
-#include "roadData.h"
 
 using namespace std;
 
@@ -21,13 +19,14 @@ Flag codes: 0xXXXX
 class RoadNetwork {
     private:
         vector<Intersection*> verts;
-        vector<unique_ptr<RoadSegment>> roadSegments;
+        vector<RoadSegment> roadSegments;
     public:
         void addVertices(vector<Intersection*> nodes);
         void addVertex(Intersection* n);
         void drawEdge(int n1, int n2);
         void addRoadSegment(Intersection* fromNode, Intersection* toNode, bool isOneWay);
         vector<Intersection*> getVertices() const { return verts; }
+        vector<RoadSegment> getRoadSegments() const { return roadSegments; }
         void displayGraph();
         vector<Intersection*> pathfind_bfs(Intersection* start, Intersection* end);
 };

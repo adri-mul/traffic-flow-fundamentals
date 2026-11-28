@@ -1,5 +1,5 @@
 #include <SFML/Graphics.hpp>
-#include "../include/roadNetwork.h"
+#include "../include/roadData.h"
 #include "../include/synthesizeNetwork.h"
 #include "../include/agents.h"
 #include "../include/model.h"
@@ -108,7 +108,7 @@ sf::VertexArray createRoadGrid() {
 	return grid;
 }
 
-void colorRoadGridByDensity(sf::VertexArray& grid, vector<double>& densities, double targetDensity = 10.0) {\
+void colorRoadGridByDensity(sf::VertexArray& grid, vector<double>& densities, double targetDensity = 10.0) {
 	// std::cout << "Samples: " << densities.size() << std::endl;
 	sf::Color denseCellColor(255,112,112);
 	sf::Color sparseCellColor(115,160,255);
