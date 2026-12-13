@@ -12,7 +12,9 @@ RoadData::RoadData(double gridSize, RoadNetwork& network) {
 
     // convert road network into an array of cells
     vector<RoadSegment> roadSegments = network.getRoadSegments();
+    vector<bool> griddedSegments;
 
+    // Create all the cells in the first pass, doesn't link cells together
     for (int segmentIdx = 0; segmentIdx < roadSegments.size(); segmentIdx++) {
         RoadSegment roadSegment = roadSegments[segmentIdx];
         double segLength = sqrt(pow(roadSegment.toNode->x - roadSegment.fromNode->x, 2) +
@@ -21,34 +23,24 @@ RoadData::RoadData(double gridSize, RoadNetwork& network) {
         // resize cells now so we don't have to find space every time we add a cell
         cells.resize(cells.size() + numCells);
         for (int cellIdx = 0; cellIdx < numCells; cellIdx++) {
-            Cell newCell = {};
-            if (cellIdx+1 < cells.size()) {
-                newCell.nextCells.push_back(cells[cellIdx+1]);
-            } else {//you can link cells to the neighboring cells. wann aconnect one cell to the other but it's on different road segments.
-                // Index out of bounds error possible here
-                // Create a new cell on the next road segment so current cell can link
-                // after, remove duplicates
-                RoadSegment* nextRoadSegment = &roadSegments.at(segmentIdx);
-                if (nextRoadSegment) {
-                    newCell.nextCells.push_back(nextRoadSegment.);
-                }
-            }
+            unsigned short u_id = segmentIdx << 8 + cellIdx;
+            Cell newCell = {.id=u_id};
             cells[cellIdx] = &newCell;
         }
     }
 
-    for (RoadSegment roadSegment : network.getRoadSegments()) {
-        double segLength = sqrt(pow(roadSegment.toNode->x - roadSegment.fromNode->x, 2) +
-                                pow(roadSegment.toNode->y - roadSegment.fromNode->y, 2));
-        int numCells = segLength / gridSize;
-        // resize cells now so we don't have to find space every time we add a cell
-        cells.resize(cells.size() + numCells);
-        for (int cellIdx = 0; cellIdx < numCells; cellIdx++) {
-            Cell newCell = {};
-            if (cellIdx+1 < cells.size()) {
-                newCell.nextCells.push_back(cells[cellIdx+1]);
-            }//you can link cells to the neighboring cells. wann aconnect one cell to the other but it's on different road segments.
-            cells[cellIdx] = &newCell;
+    // second pass to link cells
+    for (int cellIdx = 0; cellIdx < cells.size(); cellIdx++) {
+        int currSegmentIdx = cells[cellIdx]->id >> 8;
+        int nextSegmentIdx = (cellIdx+1 < cells.size()) ? cells[cellIdx+1]->id >> 8 : -1;
+        // checks if two cells are on the same road segment by their uniquely generated id
+        if (cellIdx+1 < cells.size() && currSegmentIdx == nextSegmentIdx) {
+            cells[cellIdx]->nextCells.push_back(cells[cellIdx+1]);
+        }
+
+        // if the next consecutive cell isn't on the same road segment, connect the current cell to the next road segment
+        if (nextSegmentIdx >= 0) {
+            cells[cellIdx]->nextCells.push_back(cells[nextSegmentIdx]);
         }
     }
 }

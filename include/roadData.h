@@ -18,6 +18,7 @@ Stores a grid of tiles which it collects data from every delta t time (delta t d
 * densitySamples are the densities measured in each cell
 */
 struct Cell {
+    unsigned short id; // 0000sssscccccccc, s = road segment index, c = cell index
     vector<double> densities;
     vector<double> cellFlow;
     vector<double> downstreamFlow;
