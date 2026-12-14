@@ -40,11 +40,18 @@ RoadData::RoadData(double gridSize, RoadNetwork& network) {
 
         // if the next consecutive cell isn't on the same road segment, connect the current cell to the next road segment
         if (nextSegmentIdx >= 0) {
-            cells[cellIdx]->nextCells.push_back(cells[nextSegmentIdx]);
+            // finds the next cell (nextSegmentIdx and cellIdx of 0)
+            int nextCellIdx = findCellFromId(nextSegmentIdx << 8);
+            if (nextCellIdx == -1) {
+                cout << "Could not find cell with index " << nextCellIdx << endl;
+            } else {
+                cells[cellIdx]->nextCells.push_back(cells[nextCellIdx]);
+            }
         }
     }
 }
 
+// initialization function to set up initial densities
 void RoadData::fillDensitySamples(const vector<int>& agentsPos, int numAgents)
 {
     // calculate size of density sample vector (number of samples)
@@ -67,6 +74,11 @@ void RoadData::fillDensitySamples(const vector<int>& agentsPos, int numAgents)
     for (int i = 0; i < densitySamples.size(); i++) {
         densitySamples[i] = static_cast<double>(densitySamples[i]) / area;
     }
+}
+
+// initialization function to set up initial flows
+void RoadData::fillInitCellData(unsigned short cellId) {
+
 }
 
 void RoadData::prettyPrint() {
@@ -94,4 +106,14 @@ int RoadData::findCellFromPoint(double x, double y, double cellHeight, double ce
     int cellRow = y / cellHeight;
     int cellCol = x / cellWidth;
     return cellRow * numTileCol + cellCol;
+}
+
+// finds the cell index in cells from the unique id, returns -1 if no cell with that id found
+int RoadData::findCellFromId(unsigned short cellId) {
+    for (int i = 0; i < cells.size(); i++) {
+        if (cells[i]->id == cellId) {
+            return i;
+        }
+    }
+    return -1;
 }

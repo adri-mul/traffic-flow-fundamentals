@@ -19,29 +19,32 @@ Stores a grid of tiles which it collects data from every delta t time (delta t d
 */
 struct Cell {
     unsigned short id; // 0000sssscccccccc, s = road segment index, c = cell index
-    vector<double> densities;
-    vector<double> cellFlow;
-    vector<double> downstreamFlow;
-    vector<double> upstreamFlow;
+    double density;
+    double velocity;
+    double cellFlow;
+    double downstreamFlow;
+    double upstreamFlow;
     vector<Cell*> nextCells;
 };
 
 struct RoadData {
-    int numTileRow;
-    int numTileCol;
-    int width;
-    int height;
+    int numTileRow; // deprecated
+    int numTileCol; // deprecated
+    int width; // deprecated
+    int height; // deprecated
     vector<Cell*> cells;
-    vector<double> densitySamples;
-    vector<int> directionArray; // at each grid index, stores the index of the next grid where vehicles should move to.
+    vector<double> densitySamples; // deprecated
+    vector<int> directionArray; // at each grid index, stores the index of the next grid where vehicles should move to. // deprecated
     // constructor
-    RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHeight);
+    RoadData(int numTileRow, int numTileCol, int screenWidth, int screenHeight); // deprecated
     RoadData(double gridSize, RoadNetwork& network);
     // Functions
-    void fillDensitySamples(const vector<int>& agentsPos, int numAgents);
+    void fillDensitySamples(const vector<int>& agentsPos, int numAgents); // deprecated
+    void fillInitCellData(unsigned short cellId);
     void prettyPrint();
-    void initDirectionArray(RoadSegment& rs);
-    int findCellFromPoint(double x, double y, double cellHeight, double cellWidth);
+    void initDirectionArray(RoadSegment& rs); // deprecated
+    int findCellFromPoint(double x, double y, double cellHeight, double cellWidth); // deprecated
+    int findCellFromId(unsigned short cellId);
 
     // Attempt to save a data vector in a csv format, and return true if successful
     template<typename T>
